@@ -13,7 +13,7 @@ readme = "README.md"
 requires-python = ">=3.10"
 
 dependencies = [
-    "feos (>=0.10.1)",
+    "feos (>=0.11.0)",
     "rdkit (>=2024.9.6)",
     "numpy (>=2.2.4)",
     "si-units (>=0.11.0)",

@@ -11,7 +11,7 @@ from feos import (
 from feos import Parameters  # pyright: ignore[reportAttributeAccessIssue]
 from feos import PhaseDiagram  # pyright: ignore[reportAttributeAccessIssue]
 from feos import PhaseEquilibrium  # pyright: ignore[reportAttributeAccessIssue]
-from feos import PlanarInterface  # pyright: ignore[reportAttributeAccessIssue]
+from feos import Interface  # pyright: ignore[reportAttributeAccessIssue]
 from feos import State  # pyright: ignore[reportAttributeAccessIssue]
 from feos import SurfaceTensionDiagram  # pyright: ignore[reportAttributeAccessIssue]
 
@@ -286,7 +286,7 @@ def pure_surface_tension_at_t_feos(
     pc_saft_functional = HelmholtzEnergyFunctional.pcsaft(pcsaftparameters)
     cp = State.critical_point(pc_saft_functional)
     vle = PhaseEquilibrium.pure(pc_saft_functional, temperature * si.KELVIN)
-    interface = PlanarInterface.from_tanh(
+    interface = Interface.planar_from_tanh(
         vle=vle,
         n_grid=512,
         l_grid=100 * si.ANGSTROM,
